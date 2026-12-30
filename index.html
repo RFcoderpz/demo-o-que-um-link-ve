@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Demo — O que um link vê</title>
+    <style>
+      /* ============================================================
+         Demo educativa — visual escuro, mobile-first.
+         Nenhum recurso externo é carregado: sem fontes da web,
+         sem imagens de fora, sem scripts de terceiros.
+         ============================================================ */
+      :root {
+        --bg: #0b0f14;
+        --bg-2: #10161f;
+        --card: #141c27;
+        --card-2: #182231;
+        --line: #243144;
+        --text: #e8eef5;
+        --muted: #9db0c3;
+        --faint: #6d8095;
+        --safe: #2fd48c;
+        --safe-dim: rgba(47, 212, 140, 0.12);
+        --warn: #ffb454;
+        --warn-dim: rgba(255, 180, 84, 0.12);
+        --accent: #4cc3ff;
+        --danger: #ff7a7a;
+        --radius: 16px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 420px at 85% -80px, rgba(76, 195, 255, 0.13), transparent 60%),
+          radial-gradient(700px 380px at -10% 240px, rgba(47, 212, 140, 0.08), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        /* Espaço para a barra inferior do celular não cobrir o fim da página */
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 28px 18px 56px;
+      }
+      @media (min-width: 640px) {
+        main { padding: 44px 28px 72px; }
+      }
+
+      /* ---------- Topo ---------- */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border: 1px solid rgba(47, 212, 140, 0.45);
+        background: var(--safe-dim);
+        color: var(--safe);
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .badge svg { flex: none; }
+      h1 {
+        font-size: clamp(30px, 7.5vw, 44px);
+        line-height: 1.12;
+        margin: 18px 0 14px;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      h1 .hl { color: var(--accent); }
+      .lead {
+        font-size: 17px;
+        color: var(--muted);
+        margin: 0 0 20px;
+        max-width: 58ch;
+      }
+      .lead strong { color: var(--text); }
+      .guarantees {
+        display: grid;
+        gap: 10px;
+        margin: 0 0 8px;
+        padding: 0;
+        list-style: none;
+      }
+      @media (min-width: 560px) {
+        .guarantees { grid-template-columns: repeat(3, 1fr); }
+      }
+      .guarantees li {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        font-size: 14.5px;
+        color: var(--muted);
+      }
+      .guarantees li strong {
+        display: block;
+        color: var(--text);
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+
+      /* ---------- Seções ---------- */
+      section { margin-top: 44px; }
+      .section-head { margin-bottom: 16px; }
+      .section-head h2 {
+        font-size: clamp(22px, 5.5vw, 28px);
+        margin: 0 0 6px;
+        letter-spacing: -0.01em;
+      }
+      .section-head p { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 60ch; }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+      .tag-auto { background: var(--warn-dim); color: var(--warn); border: 1px solid rgba(255, 180, 84, 0.4); }
+      .tag-perm { background: rgba(76, 195, 255, 0.12); color: var(--accent); border: 1px solid rgba(76, 195, 255, 0.4); }
+      .tag-safe { background: var(--safe-dim); color: var(--safe); border: 1px solid rgba(47, 212, 140, 0.4); }
+
+      /* ---------- Lista do que o site vê sozinho ---------- */
+      .facts {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .fact {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding: 15px 18px;
+      }
+      .fact + .fact { border-top: 1px solid var(--line); }
+      @media (min-width: 560px) {
+        .fact { grid-template-columns: 190px 1fr; gap: 18px; align-items: baseline; }
+      }
+      .fact dt {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+      .fact dd { margin: 0; }
+      .fact .value {
+        font-size: 16.5px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+      .fact .value.mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .fact .note { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+      .fact .value.pending { color: var(--faint); font-weight: 500; }
+      details.ua {
+        margin-top: 14px;
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 4px 18px;
+      }
+      details.ua summary {
+        cursor: pointer;
+        padding: 12px 0;
+        font-weight: 600;
+        font-size: 15px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      details.ua p {
+        margin: 0 0 16px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12.5px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+
+      /* ---------- Cartões de teste com permissão ---------- */
+      .tests { display: grid; gap: 14px; }
+      .test {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+      .test h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .test h3 svg { flex: none; color: var(--accent); }
+      .test p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+      .test p strong { color: var(--text); }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      button {
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        font-size: 15.5px;
+        min-height: 48px;
+        padding: 12px 20px;
+        border-radius: 12px;
+        transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+      }
+      button:active { transform: scale(0.98); }
+      button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      button:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn-primary { background: var(--accent); color: #06222f; }
+      .btn-primary:hover:not(:disabled) { background: #6ccfff; }
+      .btn-stop { background: var(--card-2); color: var(--danger); border: 1px solid rgba(255, 122, 122, 0.45); }
+      .btn-stop:hover:not(:disabled) { background: rgba(255, 122, 122, 0.1); }
+      .result {
+        margin-top: 16px;
+        background: var(--bg-2);
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .result:empty { display: none; }
+      .result .big {
+        display: block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text);
+        overflow-wrap: anywhere;
+      }
+      .result .ok { color: var(--safe); font-weight: 700; }
+      .result .denied { color: var(--warn); font-weight: 700; }
+      video.preview {
+        display: none;
+        width: 100%;
+        max-height: 380px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-top: 16px;
+        background: #000;
+        transform: scaleX(-1); /* espelho, igual à prévia da câmera frontal */
+      }
+      video.preview.on { display: block; }
+      .meter-wrap { display: none; margin-top: 16px; }
+      .meter-wrap.on { display: block; }
+      .meter {
+        height: 18px;
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .meter-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--safe) 0%, var(--warn) 70%, var(--danger) 100%);
+        border-radius: 999px;
+        transition: width 0.06s linear;
+      }
+      .meter-label { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+
+      /* ---------- Como se proteger ---------- */
+      .protect { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; counter-reset: passo; }
+      .protect li {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 20px 18px 66px;
+        position: relative;
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+      .protect li::before {
+        counter-increment: passo;
+        content: counter(passo);
+        position: absolute;
+        left: 18px;
+        top: 16px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--safe-dim);
+        border: 1px solid rgba(47, 212, 140, 0.45);
+        color: var(--safe);
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+      }
+      .protect li strong { display: block; color: var(--text); font-size: 16.5px; margin-bottom: 3px; }
+      .protect code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13.5px;
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 1px 6px;
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+
+      footer {
+        margin-top: 48px;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        color: var(--faint);
+        font-size: 14px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        button, .meter-fill { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- ===================== TOPO ===================== -->
+      <span class="badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Demo educativa
+      </span>
+      <h1>O que um link vê do <span class="hl">teu navegador</span>?</h1>
+      <p class="lead">
+        Quando tu abre qualquer link, a página consegue ler algumas informações do teu aparelho
+        <strong>sem pedir nada</strong> — e outras só se tu aceitar a permissão.
+        Esta página mostra as duas coisas, pra tu reconhecer o que acontece num golpe de link falso.
+      </p>
+      <ul class="guarantees">
+        <li><strong>Nada sai do aparelho</strong>Não há servidor recebendo dados. Tudo é lido e mostrado só nesta tela.</li>
+        <li><strong>Sem captura escondida</strong>Câmera, microfone e localização só ligam se tu tocar no botão e aceitar.</li>
+        <li><strong>Fecha e some</strong>Nada fica salvo. Fechou a aba, acabou — nem histórico nesta página.</li>
+      </ul>
+
+      <!-- ===================== SEM PERMISSÃO ===================== -->
+      <section aria-labelledby="titulo-auto">
+        <div class="section-head">
+          <span class="tag tag-auto">Sem pedir permissão</span>
+          <h2 id="titulo-auto">Isso qualquer site vê ao abrir</h2>
+          <p>
+            Nenhum aviso aparece pra essas informações. É assim que uma página falsa sabe
+            qual celular tu usa e monta um golpe com a tua cara. Olha o que o teu navegador
+            está entregando agora:
+          </p>
+        </div>
+
+        <dl class="facts">
+          <div class="fact">
+            <dt>Aparelho</dt>
+            <dd><span class="value" id="f-aparelho">Lendo…</span>
+              <span class="note">Celular, tablet ou computador — o site adapta a página falsa pra tua tela.</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Sistema</dt>
+            <dd><span class="value" id="f-sistema">Lendo…</span>
+              <span class="note">Android, iPhone, Windows… vem no “crachá” que o navegador apresenta a cada site.</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Navegador</dt>
+            <dd><span class="value" id="f-navegador">Lendo…</span>
+              <span class="note">Chrome, Safari, Samsung Internet… também vai no mesmo crachá.</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Idioma</dt>
+            <dd><span class="value" id="f-idioma">Lendo…</span>
+              <span class="note">É por isso que o golpe já chega em português, sem tu escolher nada.</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Fuso horário</dt>
+            <dd><span class="value" id="f-fuso">Lendo…</span>
+              <span class="note" id="f-hora">Entrega tua região aproximada e a hora do teu relógio.</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Tela</dt>
+            <dd><span class="value mono" id="f-tela">Lendo…</span>
+              <span class="note">Resolução e tamanho da janela ajudam a identificar o modelo do aparelho.</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Conexão</dt>
+            <dd><span class="value" id="f-conexao">Lendo…</span>
+              <span class="note">Wi-Fi ou dados móveis e a velocidade estimada, quando o navegador informa.</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Bateria</dt>
+            <dd><span class="value" id="f-bateria">Lendo…</span>
+              <span class="note">Alguns navegadores informam o nível e se está carregando. Outros bloqueiam — e isso é bom.</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Toque e processador</dt>
+            <dd><span class="value" id="f-hardware">Lendo…</span>
+              <span class="note">Pontos de toque e núcleos do processador: peças da “impressão digital” do aparelho.</span></dd>
+          </div>
+        </dl>
+
+        <details class="ua">
+          <summary>Ver o crachá completo (user agent)</summary>
+          <p id="f-ua">…</p>
+        </details>
+      </section>
+
+      <!-- ===================== COM PERMISSÃO ===================== -->
+      <section aria-labelledby="titulo-perm">
+        <div class="section-head">
+          <span class="tag tag-perm">Só com a tua permissão</span>
+          <h2 id="titulo-perm">Isso o navegador só entrega se tu aceitar</h2>
+          <p>
+            Localização, câmera e microfone são protegidos: o navegador mostra um aviso e
+            <strong>tu decides</strong>. Num golpe, a página inventa um motivo pra tu aceitar
+            (“confirme pra ver a foto”, “ative pra rastrear a entrega”). Testa aqui, com calma:
+            cada botão explica antes, e negar é sempre uma resposta segura.
+          </p>
+        </div>
+
+        <div class="tests">
+          <!-- Localização -->
+          <article class="test">
+            <h3>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="2"/></svg>
+              Localização
+            </h3>
+            <p>
+              Ao tocar, o navegador vai pedir permissão pra saber onde tu está.
+              Se aceitar, as coordenadas aparecem <strong>só aqui na tua tela</strong> — não são enviadas pra ninguém.
+              Se negar, nada acontece.
+            </p>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="btn-local">Testar localização</button>
+            </div>
+            <div class="result" id="res-local" aria-live="polite"></div>
+          </article>
+
+          <!-- Câmera -->
+          <article class="test">
+            <h3>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 10.5l5-3v9l-5-3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              Câmera
+            </h3>
+            <p>
+              Ao tocar, o navegador vai pedir permissão pra usar a câmera.
+              Se aceitar, tu vê a prévia <strong>local, sem gravar e sem enviar</strong> — igual ao que
+              uma página falsa veria se tu aceitasse lá. Desliga quando quiser.
+            </p>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="btn-camera">Testar câmera</button>
+              <button type="button" class="btn-stop" id="btn-camera-off" disabled>Desligar câmera</button>
+            </div>
+            <video class="preview" id="video-camera" autoplay playsinline muted aria-label="Prévia local da tua câmera"></video>
+            <div class="result" id="res-camera" aria-live="polite"></div>
+          </article>
+
+          <!-- Microfone -->
+          <article class="test">
+            <h3>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Microfone
+            </h3>
+            <p>
+              Ao tocar, o navegador vai pedir permissão pra usar o microfone.
+              Se aceitar, a barrinha mostra o volume da tua voz <strong>só nesta tela</strong> —
+              nada é gravado nem enviado. Fala alguma coisa e vê ela mexer.
+            </p>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="btn-mic">Testar microfone</button>
+              <button type="button" class="btn-stop" id="btn-mic-off" disabled>Desligar microfone</button>
+            </div>
+            <div class="meter-wrap" id="meter-wrap">
+              <div class="meter" role="img" aria-label="Medidor de volume do microfone"><div class="meter-fill" id="meter-fill"></div></div>
+              <div class="meter-label" id="meter-label">Ouvindo… fala alguma coisa.</div>
+            </div>
+            <div class="result" id="res-mic" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== COMO SE PROTEGER ===================== -->
+      <section aria-labelledby="titulo-proteger">
+        <div class="section-head">
+          <span class="tag tag-safe">Como se proteger</span>
+          <h2 id="titulo-proteger">Quatro hábitos que quebram o golpe</h2>
+          <p>A ferramenta do golpista só funciona se tu abrir o link e aceitar. Esses hábitos cortam as duas pontas:</p>
+        </div>
+        <ol class="protect">
+          <li>
+            <strong>Confere o domínio antes de clicar</strong>
+            O endereço de verdade é o que vem antes da primeira barra. <code>banco-seguro-login.com</code>
+            não é o banco, e <code>instagram.com.equipe-suporte.xyz</code> também não é o Instagram.
+            Na dúvida, abre o app ou digita o endereço tu mesmo.
+          </li>
+          <li>
+            <strong>Desconfia de link encurtado pedindo login</strong>
+            Link curto esconde o destino. Se chegou pelo WhatsApp pedindo senha, código ou
+            “confirmação urgente”, para e confirma com a pessoa por outro canal — conta hackeada
+            manda link pros contatos.
+          </li>
+          <li>
+            <strong>Nunca aceita permissão de site desconhecido</strong>
+            Câmera, microfone e localização só pra site que tu conhece e com um motivo claro.
+            Pediu do nada? Toca em “Bloquear” — tu não perde nada negando.
+          </li>
+          <li>
+            <strong>Ativa a verificação em duas etapas</strong>
+            No WhatsApp, Instagram, e-mail e banco. Mesmo se a senha vazar numa página falsa,
+            o golpista trava na segunda etapa. E nunca passa código de verificação pra ninguém.
+          </li>
+        </ol>
+      </section>
+
+      <footer>
+        Demo educativa feita pra testar no próprio aparelho, com consentimento.
+        Esta página não envia, não salva e não compartilha nada: fecha a aba e tudo o que
+        foi mostrado aqui desaparece junto.
+      </footer>
+    </main>
+
+    <script>
+      // ============================================================
+      // Demo educativa: "o que um link vê do teu navegador".
+      // Tudo roda local, nesta aba. Não há envio de dados,
+      // não há armazenamento e não há formulário nenhum.
+      // ============================================================
+      (function () {
+        "use strict";
+
+        // Atalho pra pegar elemento pelo id
+        function el(id) { return document.getElementById(id); }
+        function porTexto(id, texto) { el(id).textContent = texto; }
+
+        var ua = navigator.userAgent || "";
+
+        // ---------- Descobre o sistema a partir do user agent ----------
+        function detectarSistema() {
+          if (/android/i.test(ua)) {
+            var mAndroid = ua.match(/Android\s([\d.]+)/i);
+            return "Android" + (mAndroid ? " " + mAndroid[1] : "");
+          }
+          if (/iphone|ipad|ipod/i.test(ua)) {
+            var mIos = ua.match(/OS\s([\d_]+)/i);
+            var aparelho = /ipad/i.test(ua) ? "iPadOS" : "iOS";
+            return aparelho + (mIos ? " " + mIos[1].replace(/_/g, ".") : "");
+          }
+          if (/windows nt/i.test(ua)) {
+            var mWin = ua.match(/Windows NT\s([\d.]+)/i);
+            // Windows 10 e 11 apresentam o mesmo número (10.0)
+            return "Windows" + (mWin && mWin[1] === "10.0" ? " 10/11" : mWin ? " " + mWin[1] : "");
+          }
+          if (/mac os x/i.test(ua)) {
+            var mMac = ua.match(/Mac OS X\s([\d_]+)/i);
+            return "macOS" + (mMac ? " " + mMac[1].replace(/_/g, ".") : "");
+          }
+          if (/cros/i.test(ua)) return "ChromeOS";
+          if (/linux/i.test(ua)) return "Linux";
+          return "Sistema não identificado";
+        }
+
+        // ---------- Descobre o navegador a partir do user agent ----------
+        function detectarNavegador() {
+          var regras = [
+            [/EdgA?\/([\d.]+)/, "Microsoft Edge"],
+            [/OPR\/([\d.]+)/, "Opera"],
+            [/SamsungBrowser\/([\d.]+)/, "Samsung Internet"],
+            [/Firefox\/([\d.]+)/, "Firefox"],
+            [/CriOS\/([\d.]+)/, "Chrome (iOS)"],
+            [/FxiOS\/([\d.]+)/, "Firefox (iOS)"],
+            [/Chrome\/([\d.]+)/, "Chrome"],
+            [/Version\/([\d.]+).*Safari/, "Safari"]
+          ];
+          for (var i = 0; i < regras.length; i++) {
+            var m = ua.match(regras[i][0]);
+            if (m) return regras[i][1] + " " + m[1].split(".")[0];
+          }
+          return "Navegador não identificado";
+        }
+
+        // ---------- Celular, tablet ou computador? ----------
+        function detectarAparelho() {
+          var ehTablet = /ipad|tablet/i.test(ua) ||
+            (/android/i.test(ua) && !/mobile/i.test(ua)) ||
+            // iPad recente se apresenta como Mac, mas tem toque
+            (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+          if (ehTablet) return "Tablet";
+          if (/mobi|iphone|ipod|android/i.test(ua)) return "Celular";
+          return "Computador";
+        }
+
+        // ---------- Preenche a lista automática ----------
+        porTexto("f-aparelho", detectarAparelho());
+        porTexto("f-sistema", detectarSistema());
+        porTexto("f-navegador", detectarNavegador());
+        porTexto("f-ua", ua || "(user agent vazio)");
+
+        // Alguns navegadores (Chrome/Android) entregam até o modelo do aparelho,
+        // se a página perguntar do jeito certo. Mostramos quando existir.
+        if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+          navigator.userAgentData.getHighEntropyValues(["model", "platformVersion"])
+            .then(function (info) {
+              if (info && info.model) {
+                porTexto("f-aparelho", detectarAparelho() + " — " + info.model);
+              }
+            })
+            .catch(function () { /* sem modelo: fica só o tipo de aparelho */ });
+        }
+
+        // Idioma principal + os outros idiomas configurados
+        var idiomas = (navigator.languages && navigator.languages.length)
+          ? navigator.languages.join(", ")
+          : (navigator.language || "não informado");
+        porTexto("f-idioma", idiomas);
+
+        // Fuso horário + hora local do aparelho
+        var fuso = "não informado";
+        try {
+          fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || fuso;
+        } catch (e) { /* navegador antigo: mantém "não informado" */ }
+        porTexto("f-fuso", fuso);
+        function atualizarHora() {
+          var agora = new Date();
+          var hora = agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          el("f-hora").textContent = "Teu relógio agora: " + hora + " — entrega tua região aproximada.";
+        }
+        atualizarHora();
+        setInterval(atualizarHora, 1000);
+
+        // Tela: resolução física, janela atual e densidade de pixels
+        function atualizarTela() {
+          var dpr = window.devicePixelRatio || 1;
+          var orientacao = window.innerHeight >= window.innerWidth ? "em pé" : "deitado";
+          porTexto("f-tela",
+            screen.width + " × " + screen.height + " px" +
+            " · janela " + window.innerWidth + " × " + window.innerHeight +
+            " · densidade " + dpr.toFixed(2).replace(".", ",") + "x · " + orientacao);
+        }
+        atualizarTela();
+        window.addEventListener("resize", atualizarTela);
+
+        // Conexão: nem todo navegador informa (Safari, por exemplo, não)
+        function atualizarConexao() {
+          var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          if (!c) {
+            porTexto("f-conexao", "O navegador não informa");
+            return;
+          }
+          var partes = [];
+          if (c.effectiveType) partes.push("tipo estimado: " + c.effectiveType.toUpperCase());
+          if (typeof c.downlink === "number") partes.push("≈ " + String(c.downlink).replace(".", ",") + " Mbps");
+          if (typeof c.rtt === "number") partes.push("resposta ≈ " + c.rtt + " ms");
+          if (c.saveData) partes.push("economia de dados ligada");
+          porTexto("f-conexao", partes.length ? partes.join(" · ") : "Conectado (sem detalhes)");
+        }
+        atualizarConexao();
+        if (navigator.connection && navigator.connection.addEventListener) {
+          navigator.connection.addEventListener("change", atualizarConexao);
+        }
+
+        // Bateria: só alguns navegadores expõem; atualiza ao vivo quando expõem
+        if (navigator.getBattery) {
+          navigator.getBattery().then(function (bateria) {
+            function atualizarBateria() {
+              var nivel = Math.round(bateria.level * 100);
+              porTexto("f-bateria", nivel + "%" + (bateria.charging ? " · carregando" : " · fora da tomada"));
+            }
+            atualizarBateria();
+            bateria.addEventListener("levelchange", atualizarBateria);
+            bateria.addEventListener("chargingchange", atualizarBateria);
+          }).catch(function () {
+            porTexto("f-bateria", "O navegador não informa");
+          });
+        } else {
+          porTexto("f-bateria", "O navegador não informa (bloqueado por privacidade)");
+        }
+
+        // Toque, núcleos do processador e memória aproximada
+        var hardware = [];
+        hardware.push(navigator.maxTouchPoints > 0
+          ? navigator.maxTouchPoints + " pontos de toque"
+          : "sem tela de toque");
+        if (navigator.hardwareConcurrency) {
+          hardware.push(navigator.hardwareConcurrency + " núcleos de processador");
+        }
+        if (navigator.deviceMemory) {
+          hardware.push("≈ " + navigator.deviceMemory + " GB de memória");
+        }
+        porTexto("f-hardware", hardware.join(" · "));
+
+        // ============================================================
+        // TESTES COM PERMISSÃO — só rodam ao tocar nos botões.
+        // O resultado fica nesta tela; nada é enviado nem salvo.
+        // ============================================================
+
+        // ---------- Localização ----------
+        el("btn-local").addEventListener("click", function () {
+          var res = el("res-local");
+          if (!("geolocation" in navigator)) {
+            res.innerHTML = "<span class='denied'>Este navegador não suporta localização.</span>";
+            return;
+          }
+          res.textContent = "Pedindo permissão ao navegador…";
+          navigator.geolocation.getCurrentPosition(
+            function (pos) {
+              var lat = pos.coords.latitude.toFixed(6);
+              var lon = pos.coords.longitude.toFixed(6);
+              var precisao = Math.round(pos.coords.accuracy);
+              res.innerHTML =
+                "<span class='ok'>Permissão aceita.</span> É isto que uma página veria:" +
+                "<span class='big'>" + lat + ", " + lon + "</span>" +
+                "Precisão de ±" + precisao + " metros. Num golpe, esse ponto iria direto pro painel do golpista — aqui, ele morre nesta tela.";
+            },
+            function (erro) {
+              if (erro.code === erro.PERMISSION_DENIED) {
+                res.innerHTML = "<span class='denied'>Permissão negada — e tá tudo certo.</span> " +
+                  "É exatamente essa a resposta pra dar a qualquer site desconhecido que peça tua localização.";
+              } else if (erro.code === erro.TIMEOUT) {
+                res.innerHTML = "<span class='denied'>Demorou demais pra localizar.</span> Tenta de novo, de preferência perto de uma janela.";
+              } else {
+                res.innerHTML = "<span class='denied'>Não deu pra obter a localização.</span> Confere se o GPS do aparelho está ligado.";
+              }
+            },
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+          );
+        });
+
+        // ---------- Câmera ----------
+        var streamCamera = null;
+        var video = el("video-camera");
+
+        function pararCamera(mensagem) {
+          if (streamCamera) {
+            streamCamera.getTracks().forEach(function (track) { track.stop(); });
+            streamCamera = null;
+          }
+          video.srcObject = null;
+          video.classList.remove("on");
+          el("btn-camera").disabled = false;
+          el("btn-camera-off").disabled = true;
+          if (mensagem) el("res-camera").innerHTML = mensagem;
+        }
+
+        el("btn-camera").addEventListener("click", function () {
+          var res = el("res-camera");
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            res.innerHTML = "<span class='denied'>Este navegador não suporta acesso à câmera por página.</span>";
+            return;
+          }
+          res.textContent = "Pedindo permissão ao navegador…";
+          navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false })
+            .then(function (stream) {
+              streamCamera = stream;
+              video.srcObject = stream;
+              video.classList.add("on");
+              el("btn-camera").disabled = true;
+              el("btn-camera-off").disabled = false;
+              res.innerHTML = "<span class='ok'>Câmera ligada — só nesta tela.</span> " +
+                "Repara no indicador do aparelho (luzinha ou ícone): é o sinal de que algum site está usando tua câmera. " +
+                "Numa página falsa, essa imagem estaria sendo enviada pro golpista.";
+            })
+            .catch(function (erro) {
+              if (erro && (erro.name === "NotAllowedError" || erro.name === "SecurityError")) {
+                res.innerHTML = "<span class='denied'>Permissão negada — e tá tudo certo.</span> " +
+                  "Site desconhecido pedindo câmera merece exatamente esse “não”.";
+              } else if (erro && erro.name === "NotFoundError") {
+                res.innerHTML = "<span class='denied'>Nenhuma câmera encontrada neste aparelho.</span>";
+              } else {
+                res.innerHTML = "<span class='denied'>Não deu pra ligar a câmera.</span> Ela pode estar em uso por outro app.";
+              }
+            });
+        });
+        el("btn-camera-off").addEventListener("click", function () {
+          pararCamera("<span class='ok'>Câmera desligada.</span> O indicador do aparelho apaga junto — confere aí.");
+        });
+
+        // ---------- Microfone (só o nível de volume, sem gravar) ----------
+        var streamMic = null;
+        var contextoAudio = null;
+        var animacaoMic = null;
+
+        function pararMic(mensagem) {
+          if (animacaoMic) cancelAnimationFrame(animacaoMic);
+          animacaoMic = null;
+          if (streamMic) {
+            streamMic.getTracks().forEach(function (track) { track.stop(); });
+            streamMic = null;
+          }
+          if (contextoAudio) {
+            contextoAudio.close().catch(function () {});
+            contextoAudio = null;
+          }
+          el("meter-wrap").classList.remove("on");
+          el("meter-fill").style.width = "0%";
+          el("btn-mic").disabled = false;
+          el("btn-mic-off").disabled = true;
+          if (mensagem) el("res-mic").innerHTML = mensagem;
+        }
+
+        el("btn-mic").addEventListener("click", function () {
+          var res = el("res-mic");
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            res.innerHTML = "<span class='denied'>Este navegador não suporta acesso ao microfone por página.</span>";
+            return;
+          }
+          res.textContent = "Pedindo permissão ao navegador…";
+          navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+            .then(function (stream) {
+              streamMic = stream;
+              // Analisador de volume: lê a intensidade do som, não grava nada
+              var AudioCtx = window.AudioContext || window.webkitAudioContext;
+              contextoAudio = new AudioCtx();
+              var fonte = contextoAudio.createMediaStreamSource(stream);
+              var analisador = contextoAudio.createAnalyser();
+              analisador.fftSize = 512;
+              fonte.connect(analisador);
+              var amostras = new Uint8Array(analisador.fftSize);
+
+              el("meter-wrap").classList.add("on");
+              el("btn-mic").disabled = true;
+              el("btn-mic-off").disabled = false;
+              res.innerHTML = "<span class='ok'>Microfone ligado — só o volume, nesta tela.</span> " +
+                "Numa página falsa, o áudio inteiro poderia estar sendo enviado. Repara no indicador do aparelho.";
+
+              function medir() {
+                analisador.getByteTimeDomainData(amostras);
+                var soma = 0;
+                for (var i = 0; i < amostras.length; i++) {
+                  var desvio = (amostras[i] - 128) / 128;
+                  soma += desvio * desvio;
+                }
+                var rms = Math.sqrt(soma / amostras.length); // 0 = silêncio, 1 = máximo
+                var pct = Math.min(100, Math.round(rms * 320));
+                el("meter-fill").style.width = pct + "%";
+                el("meter-label").textContent = pct < 4
+                  ? "Silêncio… fala alguma coisa."
+                  : "Volume captado: " + pct + "%";
+                animacaoMic = requestAnimationFrame(medir);
+              }
+              medir();
+            })
+            .catch(function (erro) {
+              if (erro && (erro.name === "NotAllowedError" || erro.name === "SecurityError")) {
+                res.innerHTML = "<span class='denied'>Permissão negada — e tá tudo certo.</span> " +
+                  "Site desconhecido pedindo microfone merece exatamente esse “não”.";
+              } else if (erro && erro.name === "NotFoundError") {
+                res.innerHTML = "<span class='denied'>Nenhum microfone encontrado neste aparelho.</span>";
+              } else {
+                res.innerHTML = "<span class='denied'>Não deu pra ligar o microfone.</span> Ele pode estar em uso por outro app.";
+              }
+            });
+        });
+        el("btn-mic-off").addEventListener("click", function () {
+          pararMic("<span class='ok'>Microfone desligado.</span> Nada foi gravado — a barrinha era só o volume ao vivo.");
+        });
+
+        // Se a aba fechar ou sair de vista, desliga câmera e microfone por segurança
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) {
+            if (streamCamera) pararCamera("<span class='ok'>Câmera desligada</span> porque tu saiu desta aba.");
+            if (streamMic) pararMic("<span class='ok'>Microfone desligado</span> porque tu saiu desta aba.");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
